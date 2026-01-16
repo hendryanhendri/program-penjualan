@@ -1,0 +1,86 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<div class="text-center mb-10">
+    <h1 class="text-3xl font-bold">Product Management System</h1>
+    <p class="text-slate-500 mt-2">Proof of Concept - Basic CRUD Operation</p>
+</div>
+
+<div class="bg-white rounded-xl shadow p-8 grid md:grid-cols-2 gap-10">
+    <div>
+        <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+            ➕ Tambah Produk Baru
+        </h2>
+
+        <form method="POST" action="/produk/add" class="space-y-4">
+            <div>
+                <label class="text-sm font-medium">Nama Produk</label>
+                <input name="name" placeholder="Contoh: Smartphone XYZ"
+                    class="w-full mt-1 border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="text-sm font-medium">Harga (Rp)</label>
+                    <input type="number" name="price" placeholder="2500000"
+                        class="w-full mt-1 border rounded-lg px-3 py-2">
+                </div>
+
+                <div>
+                    <label class="text-sm font-medium">Stok Tersedia</label>
+                    <input type="number" name="stock" placeholder="50" class="w-full mt-1 border rounded-lg px-3 py-2">
+                </div>
+            </div>
+
+            <button class="mt-4 bg-blue-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-blue-700">
+                💾 Simpan Produk
+            </button>
+        </form>
+    </div>
+
+    <div>
+        <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+            📋 Daftar Produk Tersimpan
+        </h2>
+
+        <div class="space-y-4">
+            {% for p in products %}
+            <div class="border rounded-xl p-4 flex justify-between items-center">
+                <div>
+                    <h3 class="font-semibold">{{ p.name }}</h3>
+                    <p class="text-sm text-slate-500">ID: PROD-{{ "%03d"|format(p.id) }}</p>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <span class="font-semibold text-blue-600">
+                        Rp {{ p.price }}
+                    </span>
+
+                    <span class="text-sm px-3 py-1 rounded-full
+                       {% if p.stock|int < 10 %}
+                            bg-orange-100 text-orange-600
+                        {% else %}
+                            bg-green-100 text-green-600
+                        {% endif %}
+                    ">
+                        Stok: {{ p.stock|int }}
+                    </span>
+
+                    <a href="/produk/edit/{{ p.id }}" class="bg-yellow-100 text-yellow-600 p-2 rounded-lg">
+                        ✏️
+                    </a>
+
+                    <a href="/produk/delete/{{ p.id }}" class="bg-red-100 text-red-600 p-2 rounded-lg">
+                        🗑️
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-slate-400">Belum ada produk.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

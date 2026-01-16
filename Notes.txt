@@ -1,0 +1,53 @@
+🎯 Tujuan Akhir Series
+	•	Memahami dasar Flask dari nol
+	•	Membuat aplikasi penjualan sederhana
+	•	Upload & tampilkan gambar produk
+	•	Kelola stok barang
+	•	Catat penjualan
+	•	Paham alur backend sederhana (route → logic → database → UI)
+
+🧩  Aplikasi yang akan dibuat:
+	1.	Tambah produk (nama, harga, stok, gambar)
+	2.	Lihat daftar produk
+	3.	Update stok otomatis saat penjualan
+	4.	Catat transaksi penjualan
+	5.	Upload dan tampilkan gambar produk
+	6.	Database SQLite (tanpa ribet)
+
+
+==========================================
+
+Episode 1 : Hello World Flask & Konsep Route
+1.	Bisa menjalankan Flask pertama kali
+2.	Paham apa itu route
+3.	Paham alur browser → Flask → response
+4.	Melihat hasil nyata di browser
+
+=======================================
+
+Project Struktur :
+
+
+project/
+│── app.py
+│── init_db.py
+│── schema.sql
+│── database.db
+│── input.css
+│── tailwind.config.js
+│── static/
+│   └── css/
+│       └── style.css
+│── templates/
+│   ├── layouts/
+│   │   └── base.html
+│   └── contents/
+│       └── products.html
+│── venv/
+
+================
+Persiapan :
+curl -L -o https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-macos
+chmod +x tailwindcss-macos
+mv tailwindcss-macos tailwindcss
+

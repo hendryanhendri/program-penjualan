@@ -1,0 +1,32 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow">
+    <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">Edit Produk</h2>
+
+    <form method="POST" action="/produk/edit/{{ produk.id }}">
+        <div>
+            <label class="text-sm font-medium">Nama Produk</label>
+            <input type="text" name="name" value="{{ produk.name }}" class="w-full mt-1 border rounded-lg px-3 py-2">
+        </div>
+        <div>
+            <label class="text-sm font-medium">Harga</label>
+            <input type="number" name="price" value="{{ produk.price }}"
+                class="w-full mt-1 border rounded-lg px-3 py-2">
+        </div>
+        <div>
+            <label class="text-sm font-medium">Stok</label>
+            <input type="number" name="stock" value="{{ produk.stock }}"
+                class="w-full mt-1 border rounded-lg px-3 py-2">
+        </div>
+
+        <div class="flex gap-3">
+            <button class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">Simpan Perubahan</button>
+            <a class="bg-gray-200 px-5 py-2 rounded-lg hover:bg-gray-300" href="/produk">Batal</a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}
